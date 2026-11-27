@@ -1,4 +1,4 @@
-FROM node:20-bookworm-slim
+FROM node:22-bookworm-slim
 
 # HOST=0.0.0.0: reachable by the platform's proxy. CHROMIUM_LOW_MEM: no-sandbox + small /dev/shm flags for containers.
 ENV NODE_ENV=production \

@@ -26,7 +26,7 @@ Users can wipe their data any time by asking Claude to run **forget me** (`ems_f
 
 ## Server requirements
 - Windows Server + IIS with **URL Rewrite** and **Application Request Routing (ARR)**
-- Node.js 20+ LTS
+- Node.js 22+ LTS (needed to read PDF documents)
 - [NSSM](https://nssm.cc) (runs Node as a Windows service)
 - An **HTTPS hostname** with a valid certificate (e.g. `https://ems-mcp.yourcompany.com`).
   claude.ai connectors need it reachable from the internet; VS Code / Claude Code / Cursor on the company network can use an internal HTTPS name.
