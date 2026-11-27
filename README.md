@@ -9,7 +9,7 @@ MCP client --HTTPS--> IIS (reverse proxy) --> Node service :3000 --> EMS
 
 ## What it does
 **Tasks:** `ems_search_projects`, `ems_get_day_tasks`, `ems_fill_tasks`, `ems_edit_task` (edit/delete), `ems_copy_tasks`,
-`ems_task_report` (list / missing days / hours per project), `ems_template`
+`ems_task_report` (list / missing days / hours per project), `ems_template`, `ems_documents` (company policies and guides, readable by the AI)
 **Time & people:** `ems_tracker` (time left to 9:30), `ems_tracker_activity` (work blocks + gaps, for drafting tasks from the tracker), `ems_attendance`, `ems_my_projects`, `ems_bugs`
 **Leaves:** `ems_get_leave_balance`, `ems_get_leave_options`, `ems_prepare_leave`, `ems_submit_leave`, `ems_discard_leave`
 **Privacy:** `ems_forget_me`
@@ -112,3 +112,9 @@ an optional free uptime monitor (UptimeRobot, cron-job.org) hitting `/health` ev
 - Get approval from IT / the EMS owner: this server holds employees' EMS credentials.
 - Run the service as a dedicated low-privilege account; only it and admins may read `data\` and `.env`.
 - HTTPS only; keep the server patched; restrict RDP/admin access.
+
+## Company documents
+`ems_documents` reads the EMS **Company > Documents** page (roles, guides, policies such as leave, office timing and WFH). With no argument it lists the documents; `open="Leave Policy"` returns that document's text so the AI can explain it and answer questions ("how many casual leaves do I get?").
+- Reads HTML, text, PDF and Word (.docx) files; long documents come back in parts (`part=2`). Scanned images and other formats are reported as unreadable.
+- Only EMS links are opened (with your own session). Links to other sites are shown but not fetched; redirects to file storage are followed over https only.
+- Read-only. The AI is told to answer only from the returned text and to name the document.
